@@ -8,6 +8,159 @@
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
+  <header>
+
+  </header>
+  <main>
+    <form action="" method="get">
+      <div class="container my-2" >
+        <h1 class="text-center">Volunteer Registration Form</h1>
+        <div class="form-group mb-2">
+          <label for="firstNameInput">First Name</label>
+          <input type="text" id="firstNameInput" name="firstName" class="form-control" required>
+          <small id="firstNameError"></small>
+        </div>
+        <div class="form-group mb-2">
+          <label for="lastNameInput">Last Name</label>
+          <input type="text" id="lastNameInput" name="lastName" class="form-control" required>
+          <small id="lastNameError"></small>
+        </div>
+        <div class="form-group mb-2">
+          <label for="emailInput">Email</label>
+          <input type="email" id="emailInput" name="email" class="form-control" required>
+          <small id="emailError"></small>
+        </div>
+        <div class="form-group mb-2">
+          <label for="phoneInput">Phone Number</label>
+          <input type="tel" id="phoneInput" name="phone" class="form-control" required>
+          <small id="phoneError"></small>
+        </div>
+        <div class="form-group mb-2">
+          <label for="roleInput">Preferred Role</label>
+          <select name="preferredRole" id="roleInput" class="form-select">
+            <option value="">--Please Choose an Option--</option>
+            <option value="registration">Registration / Information</option>
+            <option value="setupTakedown">Event Setup / Takedown</option>
+            <option value="foodDistribution">Food Distribution</option>
+            <option value="driver">Driver</option>
+          </select>
+          <small id="roleError"></small>
+        </div>
+        <div class="form-group mb-2">
+          <label>Availability</label>
+          <div class="border border-dark-subtle rounded-2 container">
+            <table class="table mx-3">
+              <thead>
+                <tr class="row">
+                  <th class="col-5">Day of Week</th>
+                  <th class="col-2 text-center">Morning</th>
+                  <th class="col-2 text-center">Afternoon</th>
+                  <th class="col-2 text-center">Evening</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row">
+                  <td class="col-5">Monday</td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="monday-morning" name="availability-monday" value="monday-morning">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="monday-afternoon" name="availability-monday" value="monday-afternoon">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="monday-evening" name="availability-monday" value="monday-evening">
+                  </td>
+                </tr>
+                <tr class="row">
+                  <td class="col-5">Tuesday</td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="tuesday-morning" name="availability-tuesday" value="tuesday-morning">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="tuesday-afternoon" name="availability-tuesday" value="tuesday-afternoon">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="tuesday-evening" name="availability-tuesday" value="tuesday-evening">
+                  </td>
+                </tr>
+                <tr class="row">
+                  <td class="col-5">Wednesday</td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="wednesday-morning" name="availability-wednesday" value="wednesday-morning">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="wednesday-afternoon" name="availability-wednesday" value="wednesday-afternoon">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="wednesday-evening" name="availability-wednesday" value="wednesday-evening">
+                  </td>
+                </tr>
+                <tr class="row">
+                  <td class="col-5">Thursday</td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="thursday-morning" name="availability-thursday" value="thursday-morning">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="thursday-afternoon" name="availability-thursday" value="thursday-afternoon">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="thursday-evening" name="availability-thursday" value="thursday-evening">
+                  </td>
+                </tr>
+                <tr class="row">
+                  <td class="col-5">Friday</td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="friday-morning" name="availability-friday" value="friday-morning">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="friday-afternoon" name="availability-friday" value="friday-afternoon">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="friday-evening" name="availability-friday" value="friday-evening">
+                  </td>
+                </tr>
+                <tr class="row">
+                  <td class="col-5">Saturday</td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="saturday-morning" name="availability-saturday" value="saturday-morning">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="saturday-afternoon" name="availability-saturday" value="saturday-afternoon">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="saturday-evening" name="availability-saturday" value="saturday-evening">
+                  </td>
+                </tr>
+                <tr class="row">
+                  <td class="col-5">Sunday</td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="sunday-morning" name="availability-sunday" value="sunday-morning">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="sunday-afternoon" name="availability-sunday" value="sunday-afternoon">
+                  </td>
+                  <td class="col-2 text-center">
+                    <input type="checkbox" id="sunday-evening" name="availability-sunday" value="sunday-evening">
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <small id="availabilityError"></small>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary">Submit</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>`
+      </div>
+  
+    </form>
+
+  </main>
+  <footer>
+
+  </footer>
   
   
   <script type="module" src="./js/app.js"></script>
