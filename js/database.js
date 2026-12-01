@@ -1,13 +1,11 @@
-import { populateFormExistRecord, handleDeleteRecord } from "./app.js";
+import { populateFormExistRecord } from "./app.js";
 import { db } from "./firebase-config.js";
-import { ref, set, get, query, orderByChild, equalTo, remove, onValue, child } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+import { ref, set, get, query, orderByChild, equalTo, remove, onValue } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
 
 //retrieve a single record by email
 export const retrieveRecordByEmail = async (email) => {
     const volunteersRef = ref(db, "volunteers");
     const q = query(volunteersRef, orderByChild("email"), equalTo(email));
-    console.log(q);
-
     const snapshot = await get(q);
     if(snapshot.exists()) {
         return snapshot.val();
@@ -19,7 +17,6 @@ export const retrieveRecordByEmail = async (email) => {
 
 //retrieve a single record by ID
 export const retrieveRecordByID = async (volunteerID) => {
-    console.log(volunteerID);
     const volunteerRef = ref(db, `volunteers/${volunteerID}`);
     const snapshot = await get((volunteerRef));
 
@@ -34,13 +31,10 @@ export const retrieveRecordByID = async (volunteerID) => {
 //add volunteer record
 export const addVolunteer = async (volunteerInfo) => {
 
-    console.log(volunteerInfo);
     const { volunteerID, firstName, lastName, ...rest } = volunteerInfo;
-
     const userID = firstName.slice(0, 1).toUpperCase()
             + lastName.slice(0, 1).toUpperCase()
             + String(Math.ceil(Math.random() * 10000)).padStart(5, "0");
-    console.log(userID)
 
     //connect to firebase realtime database and add a new object in the volunteers 
     //directory with the userID as the key
@@ -61,13 +55,10 @@ export const deleteRecord = async (volunteerID) => {
     const volunteerRef = ref(db, `volunteers/${volunteerID}`);
 
     await remove(volunteerRef);
-    console.log("removal successful");
-
 };
 
 export const updateRecord = async (volunteerInfo) => {
     const { volunteerID, firstName, lastName, ...rest } = volunteerInfo;
-
     //connect to firebase realtime database and add a new object in the volunteers 
     //directory with the userID as the key
     await set(ref(db, "volunteers/" + volunteerID), {
@@ -89,7 +80,6 @@ export const retrieveRecords = async () => {
 
     //query to sort by last name
     const soryByLastName = query(volunteersRef, orderByChild("lastName"));
-
 
     onValue(soryByLastName, (snapshot) => {
         tableBody.innerHTML = "";
@@ -133,7 +123,6 @@ export const retrieveRecords = async () => {
             btn.addEventListener("click", (event) => {
                 const row = event.target.closest(".record-row");
                 const volunteerID = Array.from(row.children)[0].innerText;
-                console.log(volunteerID);
 
                 populateFormExistRecord(volunteerID);
             });
@@ -142,9 +131,12 @@ export const retrieveRecords = async () => {
             btn.addEventListener("click", (event) => {
                 const row = event.target.closest(".record-row");
                 const volunteerID = Array.from(row.children)[0].innerText;
-                console.log(volunteerID);
 
-                handleDeleteRecord(volunteerID);
+                //verify deletion
+                if(confirm("Are you sure you want to delete this volunteer record?")) {
+                    deleteRecord(volunteerID);
+                }
+                else return;
             });
         });
     });

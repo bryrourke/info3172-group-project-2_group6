@@ -1,4 +1,4 @@
-import { addVolunteer, retrieveRecords, retrieveRecordByID, retrieveRecordByEmail, updateRecord, deleteRecord } from "./database.js";
+import { addVolunteer, retrieveRecords, retrieveRecordByID, retrieveRecordByEmail, updateRecord } from "./database.js";
 
 //HTML Elements
 const form = document.getElementById("registration-form");
@@ -13,7 +13,6 @@ const preferredRoleInput = document.getElementById("roleInput");
 const availabilityCheckboxes = document.querySelectorAll("input[type='checkbox'][name='availability']");
 const formSubmitBtn = document.getElementById("form-submit-btn");
 const formUpdateBtn = document.getElementById("form-update-btn");
-const formResetBtn = document.getElementById("form-reset-btn");
 
 //form input fields validation
 const inputErrorFound = (data) => {
@@ -110,16 +109,12 @@ const handleFormSubmit = async (event) => {
     //exit form and return to records table
     showVolunteersTable();
 
-
-    //display success or failure message to bottom of the form
+    //display success or failure alert message
     if(addSuccessful) {
-        // formMsg.style.color = "green";
-        formMsg.innerText = "A new volunteer record has been created!";
-        // document.getElementById("formMsg").innerText = "A new volunteer record has been created!";
+        alert("The volunteer record has been added successfully.");
     }
     else {
-        // formMsg.style.color = "red";
-        formMsg.innerText = "There has been an error with creating a new volunteer record. Please try again later.";
+        alert("We could not add a new volunteer record at this time. Please try again later.");
     }
 
     event.target.reset();
@@ -127,8 +122,6 @@ const handleFormSubmit = async (event) => {
 
 
 const handleFormUpdate = async (event) => {
-    console.log("update");
-
     event.preventDefault();
     //clear previous error messages
     clearMessages();
@@ -153,7 +146,12 @@ const handleFormUpdate = async (event) => {
 
     //add volunteer record to firebase Realtime Database
     const updateSuccessful = await updateRecord(updatedRecord);
-    console.log("update successful: " + updateSuccessful);
+    if(updateSuccessful) {
+        alert("The volunteer record has been updated successfully.");
+    }
+    else {
+        alert("We could not update that volunteer record at this time. Please try again later.");
+    }
 
     //exit form and return to records table
     showVolunteersTable();
@@ -170,11 +168,9 @@ const handleAddNewBtn = () => {
 }
 
 
-
 export const populateFormExistRecord = async (volunteerID) => {
     //retrieve single volunteer record
     const volunteerRecord = await retrieveRecordByID(volunteerID);
-    console.log(volunteerRecord);
     if(!volunteerRecord) {
         console.error("Error: volunteer record could not be found.");
         return;
@@ -196,13 +192,6 @@ export const populateFormExistRecord = async (volunteerID) => {
     showRegistrationForm();
 }
 
-
-export const handleDeleteRecord = async (volunteerID) => {
-    console.log("delete record");
-
-
-}
-
 //button event listeners
 form.addEventListener("submit", handleFormSubmit);
 form.addEventListener("reset", clearMessages);
@@ -211,5 +200,3 @@ document.getElementById("form-cancel-btn").addEventListener("click", () => showV
 document.getElementById("add-volunteer-btn").addEventListener("click", handleAddNewBtn);
 
 retrieveRecords();
-
-
